@@ -377,7 +377,7 @@ command_result send_sms(CommandableIf *t, const std::string &number, const std::
 command_result set_cmux(CommandableIf *t)
 {
     ESP_LOGV(TAG, "%s", __func__);
-    return generic_command_common(t, std::string(CONFIG_ESP_MODEM_CMUX_COMMAND) + "\r");
+    return generic_command_common(t, std::string(CONFIG_ESP_MODEM_CMUX_COMMAND) + "\r", 3000);	// +CMUX has no documented response time
 }
 
 static sim_pin_state parse_cpin_response(const std::string &out)
